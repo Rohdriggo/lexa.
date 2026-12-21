@@ -5,7 +5,7 @@ import unicodedata
 
 ARTICLE_NUMBER = r'(?:\d+(?:\.\d{3})*|l\d{2,3})'
 ARTICLE_IDENTIFIER = re.compile(
-    rf'^Art\.?\s*({ARTICLE_NUMBER})(?:\s*[º°o])?'
+    rf'^(?:Art\s*\.?|(?:At|Ar)\.)\s*({ARTICLE_NUMBER})(?:\s*[º°o])?'
     r'((?:[-–][A-Z]{1,2}(?=[.\s:\-–]))*)\s*[.:-]?\s*'
 )
 ARTICLE_RANGE = re.compile(
