@@ -945,5 +945,178 @@
     "last_article": 28,
     "min_characters": 23256,
     "daily_camara": false
+  },
+  {
+    "id": "seguros",
+    "name": "Lei de Seguros",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l15040.htm",
+    "identity": "15.040",
+    "last_article": 134,
+    "min_characters": 29819,
+    "daily_camara": false
+  },
+  {
+    "id": "comercio-eletronico",
+    "name": "Decreto do Comércio Eletrônico",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/decreto/d7962.htm",
+    "identity": "7.962",
+    "last_article": 9,
+    "min_characters": 2627,
+    "daily_camara": false
+  },
+  {
+    "id": "sac",
+    "name": "Novo Decreto do SAC",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13135.htm",
+    "identity": "13.135",
+    "last_article": 25,
+    "min_characters": 8303,
+    "daily_camara": false
+  },
+  {
+    "id": "planos-saude",
+    "name": "Lei dos Planos de Saúde",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l9656.htm",
+    "identity": "9.656",
+    "last_article": 36,
+    "min_characters": 65550,
+    "daily_camara": false
+  },
+  {
+    "id": "reforma-tributaria-ibs-cbs",
+    "name": "Lei Geral do IBS, da CBS e do Imposto Seletivo",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm",
+    "identity": "214",
+    "last_article": 544,
+    "min_characters": 451331,
+    "daily_camara": false
+  },
+  {
+    "id": "comite-gestor-ibs",
+    "name": "Lei do Comitê Gestor do IBS",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm",
+    "identity": "227",
+    "last_article": 182,
+    "min_characters": 205876,
+    "quoted_amendments": [
+      [
+        172,
+        79,
+        79
+      ],
+      [
+        174,
+        98,
+        98
+      ],
+      [
+        174,
+        323,
+        493
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "terceirizacao",
+    "name": "Lei do Trabalho Temporário e Terceirização",
+    "url": "https://www.planalto.gov.br/ccivil_03/leis/l6019.htm",
+    "identity": "6.019",
+    "last_article": 20,
+    "min_characters": 10423,
+    "daily_camara": false
+  },
+  {
+    "id": "aviso-previo",
+    "name": "Lei do Aviso Prévio Proporcional",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12506.htm",
+    "identity": "12.506",
+    "last_article": 2,
+    "min_characters": 1000,
+    "daily_camara": false
+  },
+  {
+    "id": "igualdade-salarial",
+    "name": "Lei da Igualdade Salarial",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14611.htm",
+    "identity": "14.611",
+    "last_article": 7,
+    "min_characters": 2782,
+    "daily_camara": false
+  },
+  {
+    "id": "sinase",
+    "name": "Lei do SINASE",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm",
+    "identity": "12.594",
+    "last_article": 90,
+    "min_characters": 33881,
+    "daily_camara": false
+  },
+  {
+    "id": "escuta-especializada",
+    "name": "Lei da Escuta Especializada",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/lei/l13431.htm",
+    "identity": "13.431",
+    "last_article": 29,
+    "min_characters": 10932,
+    "daily_camara": false
+  },
+  {
+    "id": "henry-borel",
+    "name": "Lei Henry Borel",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2022/lei/l14344.htm",
+    "identity": "14.344",
+    "last_article": 34,
+    "min_characters": 17778,
+    "daily_camara": false
+  },
+  {
+    "id": "eca-digital",
+    "name": "ECA Digital",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm",
+    "identity": "15.211",
+    "last_article": 41,
+    "min_characters": 23476,
+    "daily_camara": false
+  },
+  {
+    "id": "antifeminicidio",
+    "name": "Pacote Antifeminicídio",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm",
+    "identity": "14.994",
+    "last_article": 10,
+    "min_characters": 5424,
+    "quoted_amendments": [
+      [
+        1,
+        129,
+        147
+      ],
+      [
+        2,
+        121,
+        121
+      ]
+    ],
+    "daily_camara": false
+  },
+  {
+    "id": "nao-e-nao",
+    "name": "Protocolo Não é Não",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14786.htm",
+    "identity": "14.786",
+    "last_article": 12,
+    "min_characters": 3493,
+    "daily_camara": false
+  },
+  {
+    "id": "minuto-seguinte",
+    "name": "Lei do Minuto Seguinte",
+    "url": "https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12845.htm",
+    "identity": "12.845",
+    "last_article": 4,
+    "min_characters": 1562,
+    "daily_camara": false
   }
 ]
