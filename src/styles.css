@@ -593,7 +593,7 @@ main{max-width:1222px}
 .library .code-card:hover{background:var(--soft);transform:none;box-shadow:none}
 .library .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0}
 .library .code-short,.catalog-number{font:600 10.5px/1.5 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.library .code-card h3{font:500 25px/1.16 var(--serif);letter-spacing:-.025em;min-height:0;margin:32px 0 22px}
+.library .code-card h3{font:500 25px/1.16 var(--serif);letter-spacing:-.025em;min-height:0;margin:32px 0 22px;overflow-wrap:anywhere}
 .library .code-card p{font:13px/1.55 var(--sans);color:var(--muted);margin:0;min-height:0;max-width:300px}
 .resume-reading{margin:24px 40px 0;position:relative;padding:0;display:block;border-radius:5px;box-shadow:none}
 .resume-reading>.resume-link{display:block;padding:16px 60px 16px 20px;background:transparent;border:0;border-radius:0;text-decoration:none;color:var(--ink)}
