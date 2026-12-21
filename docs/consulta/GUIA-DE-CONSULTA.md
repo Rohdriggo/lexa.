@@ -108,6 +108,22 @@ O Lexa é uma biblioteca gratuita para consultar legislação federal no computa
 | Política Nacional do Meio Ambiente | PNMA | [Consultar](https://jaoafb.github.io/lexa./#/pnma) |
 | Lei das Eleições | LEl | [Consultar](https://jaoafb.github.io/lexa./#/eleicoes) |
 | Lei das Inelegibilidades | LIneg | [Consultar](https://jaoafb.github.io/lexa./#/inelegibilidades) |
+| Lei de Seguros | LSeg | [Consultar](https://jaoafb.github.io/lexa./#/seguros) |
+| Decreto do Comércio Eletrônico | DCE | [Consultar](https://jaoafb.github.io/lexa./#/comercio-eletronico) |
+| Novo Decreto do SAC | DSAC | [Consultar](https://jaoafb.github.io/lexa./#/sac) |
+| Lei dos Planos de Saúde | LPS | [Consultar](https://jaoafb.github.io/lexa./#/planos-saude) |
+| Lei Geral do IBS, da CBS e do Imposto Seletivo | LC214 | [Consultar](https://jaoafb.github.io/lexa./#/reforma-tributaria-ibs-cbs) |
+| Lei do Comitê Gestor do IBS | LC227 | [Consultar](https://jaoafb.github.io/lexa./#/comite-gestor-ibs) |
+| Lei do Trabalho Temporário e Terceirização | LTT | [Consultar](https://jaoafb.github.io/lexa./#/terceirizacao) |
+| Lei do Aviso Prévio Proporcional | LAPr | [Consultar](https://jaoafb.github.io/lexa./#/aviso-previo) |
+| Lei da Igualdade Salarial | LIS | [Consultar](https://jaoafb.github.io/lexa./#/igualdade-salarial) |
+| Lei do SINASE | SINASE | [Consultar](https://jaoafb.github.io/lexa./#/sinase) |
+| Lei da Escuta Especializada | LEE | [Consultar](https://jaoafb.github.io/lexa./#/escuta-especializada) |
+| Lei Henry Borel | LHB | [Consultar](https://jaoafb.github.io/lexa./#/henry-borel) |
+| ECA Digital | ECAD | [Consultar](https://jaoafb.github.io/lexa./#/eca-digital) |
+| Pacote Antifeminicídio | PAF | [Consultar](https://jaoafb.github.io/lexa./#/antifeminicidio) |
+| Protocolo Não é Não | LNEN | [Consultar](https://jaoafb.github.io/lexa./#/nao-e-nao) |
+| Lei do Minuto Seguinte | LMSeg | [Consultar](https://jaoafb.github.io/lexa./#/minuto-seguinte) |
 | Súmulas Vinculantes do STF | SV | [Consultar as súmulas](https://jaoafb.github.io/lexa./#/sv) |
 | Emendas Constitucionais nº 1–141 | EC | [Consultar as emendas](https://jaoafb.github.io/lexa./#/emendas) |
 
