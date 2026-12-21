@@ -20,6 +20,35 @@ O Lexa é uma biblioteca gratuita para consultar legislação federal no computa
 | Lei Maria da Penha | LMP | [Consultar](https://jaoafb.github.io/lexa./#/maria-penha) |
 | Lei de Improbidade Administrativa | LIA | [Consultar](https://jaoafb.github.io/lexa./#/improbidade) |
 | Lei de Licitações e Contratos Administrativos | LLCA | [Consultar](https://jaoafb.github.io/lexa./#/licitacoes) |
+| Código de Trânsito Brasileiro | CTB | [Consultar](https://jaoafb.github.io/lexa./#/ctb) |
+| Código Eleitoral | CE | [Consultar](https://jaoafb.github.io/lexa./#/eleitoral) |
+| Código Florestal | CFlo | [Consultar](https://jaoafb.github.io/lexa./#/florestal) |
+| Código Penal Militar | CPM | [Consultar](https://jaoafb.github.io/lexa./#/cpm) |
+| Código de Processo Penal Militar | CPPM | [Consultar](https://jaoafb.github.io/lexa./#/cppm) |
+| Código de Propriedade Industrial | LPI | [Consultar](https://jaoafb.github.io/lexa./#/lpi) |
+| Código Brasileiro de Aeronáutica | CBA | [Consultar](https://jaoafb.github.io/lexa./#/cba) |
+| Código de Mineração | CM | [Consultar](https://jaoafb.github.io/lexa./#/mineracao) |
+| Código de Águas | CA | [Consultar](https://jaoafb.github.io/lexa./#/aguas) |
+| Código Brasileiro de Telecomunicações | CBT | [Consultar](https://jaoafb.github.io/lexa./#/telecomunicacoes) |
+| Código de Caça (Proteção à Fauna) | LPF | [Consultar](https://jaoafb.github.io/lexa./#/fauna) |
+| Código Sanitário do Distrito Federal | CSDF | [Consultar](https://jaoafb.github.io/lexa./#/sanitario-df) |
+| Código de Conduta da Alta Administração Federal | CCAAF | [Consultar](https://jaoafb.github.io/lexa./#/conduta-aaf) |
+| Estatuto da Advocacia e da OAB | EOAB | [Consultar](https://jaoafb.github.io/lexa./#/eoab) |
+| Estatuto da Cidade | ECid | [Consultar](https://jaoafb.github.io/lexa./#/cidade) |
+| Estatuto do Desarmamento | EDes | [Consultar](https://jaoafb.github.io/lexa./#/desarmamento) |
+| Lei de Migração | LMig | [Consultar](https://jaoafb.github.io/lexa./#/migracao) |
+| Estatuto da Pessoa Idosa | EI | [Consultar](https://jaoafb.github.io/lexa./#/idoso) |
+| Estatuto da Igualdade Racial | EIR | [Consultar](https://jaoafb.github.io/lexa./#/igualdade-racial) |
+| Estatuto do Índio | EInd | [Consultar](https://jaoafb.github.io/lexa./#/indio) |
+| Estatuto da Juventude | EJuv | [Consultar](https://jaoafb.github.io/lexa./#/juventude) |
+| Estatuto da Metrópole | EMet | [Consultar](https://jaoafb.github.io/lexa./#/metropole) |
+| Estatuto dos Militares | EMil | [Consultar](https://jaoafb.github.io/lexa./#/militares) |
+| Estatuto dos Museus | EMus | [Consultar](https://jaoafb.github.io/lexa./#/museus) |
+| Estatuto Nacional da Microempresa e da Empresa de Pequeno Porte | EMPE | [Consultar](https://jaoafb.github.io/lexa./#/microempresa) |
+| Estatuto da Pessoa com Câncer | EPC | [Consultar](https://jaoafb.github.io/lexa./#/pessoa-cancer) |
+| Estatuto da Pessoa com Deficiência | LBI | [Consultar](https://jaoafb.github.io/lexa./#/pcd) |
+| Estatuto dos Refugiados | ERef | [Consultar](https://jaoafb.github.io/lexa./#/refugiados) |
+| Estatuto da Terra | ETer | [Consultar](https://jaoafb.github.io/lexa./#/terra) |
 | Súmulas Vinculantes do STF | SV | [Consultar as súmulas](https://jaoafb.github.io/lexa./#/sv) |
 | Emendas Constitucionais nº 1–141 | EC | [Consultar as emendas](https://jaoafb.github.io/lexa./#/emendas) |
 

@@ -1,6 +1,6 @@
 # Manutenção do Lexa
 
-A biblioteca reúne 13 legislações federais, com Constituição e ADCT, além de súmulas vinculantes do STF e das Emendas Constitucionais nº 1–141. Veja o [acervo no guia de consulta](../consulta/GUIA-DE-CONSULTA.md#acervo).
+A biblioteca reúne 42 legislações federais (13 coleções originais com PDFs arquivados + 13 códigos e 16 estatutos incorporados diretamente via HTML oficial do Planalto), com Constituição e ADCT, além de súmulas vinculantes do STF e das Emendas Constitucionais nº 1–141. Veja o [acervo no guia de consulta](../consulta/GUIA-DE-CONSULTA.md#acervo).
 
 O fluxo corrente de redações anteriores está em [HTML simples](../redacoes-anteriores/REDACOES-ANTERIORES-SIMPLES.md); as responsabilidades das pastas e a preservação externa estão em [Estrutura](ESTRUTURA.md).
 
@@ -151,6 +151,15 @@ Para reimportar somente os novos PDFs, use `python3 scripts/import_pdfs.py --onl
 O PDF completo `sources/clt.pdf` tem 205 páginas e inclui o art. 922 e os anexos. A extração e a edição HTML começam somente no marcador “CONSOLIDAÇÃO DAS LEIS DO TRABALHO”, para não confundir os arts. 1º e 2º do decreto aprovador com os arts. 1º e 2º da CLT. Esse limite é configurado como `content_start` no monitor e também é aplicado na validação de cobertura. O decreto de aprovação e os anexos permanecem disponíveis no PDF integral.
 
 Para reimportar esse PDF, use `python3 scripts/import_pdfs.py --only clt`. Rubricas em negrito são preservadas como títulos dos dispositivos; a referência “Capítulo I do CPC” no art. 896 permanece no parágrafo correspondente, sem ser tomada como capítulo da CLT. São verificadas a cobertura dos 922 números-base, as entradas com letras e a preservação de notas e riscados. A biblioteca e o monitor passam a incluir treze legislações, além das súmulas.
+
+## Expansão de Códigos e Estatutos via HTML oficial (21/12/2026)
+
+Foram incorporados **13 códigos** (`ctb`, `eleitoral`, `florestal`, `cpm`, `cppm`, `lpi`, `cba`, `mineracao`, `aguas`, `telecomunicacoes`, `fauna`, `sanitario-df`, `conduta-aaf`) e **16 estatutos** (`eoab`, `cidade`, `desarmamento`, `migracao`, `idoso`, `igualdade-racial`, `indio`, `juventude`, `metropole`, `militares`, `museus`, `microempresa`, `pessoa-cancer`, `pcd`, `refugiados`, `terra`) diretamente a partir das páginas oficiais do Planalto, sem exigir PDF arquivado em `sources/` e sem alterar os 13 textos originais, PDFs ou artefatos de Redações anteriores.
+
+- **Marcadores literais do Planalto:** `scripts/official_html.py` reconhece `At.`/`Ar.` (arts. 248 e 373 do Código Eleitoral) e `Art .` com espaço antes do ponto (Estatuto dos Militares) sem alterar o texto literal da fonte.
+- **Alterações citadas (`quoted_amendments`):** `migracao` mantém o art. 232-A do CP dentro do art. 115; `pcd` mantém o art. 1.783-A do CC dentro do art. 116.
+- **Integridade de Redações anteriores:** `scripts/previous-wordings-release.mjs` continua validando o SHA-256 exato do subconjunto das 13 normas cobertas por `data/previous-wordings/release.json`.
+- **Conferência diária da Câmara:** `ctb` foi incluído em `scripts/camara_sources.py`; as demais 28 normas novas permanecem com `"daily_camara": false` em `monitor/sources.json` até o mapeamento e conferência das respectivas URLs `normaatualizada` na Câmara (observando que `conduta-aaf` é Exposição de Motivos do Executivo e não integra o `legin` da Câmara).
 
 ## Carregamento e desempenho
 
