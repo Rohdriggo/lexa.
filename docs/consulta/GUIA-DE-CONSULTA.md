@@ -49,6 +49,65 @@ O Lexa é uma biblioteca gratuita para consultar legislação federal no computa
 | Estatuto da Pessoa com Deficiência | LBI | [Consultar](https://jaoafb.github.io/lexa./#/pcd) |
 | Estatuto dos Refugiados | ERef | [Consultar](https://jaoafb.github.io/lexa./#/refugiados) |
 | Estatuto da Terra | ETer | [Consultar](https://jaoafb.github.io/lexa./#/terra) |
+| Lei de Introdução às Normas do Direito Brasileiro | LINDB | [Consultar](https://jaoafb.github.io/lexa./#/lindb) |
+| Lei do Inquilinato | LI | [Consultar](https://jaoafb.github.io/lexa./#/inquilinato) |
+| Lei Geral de Proteção de Dados | LGPD | [Consultar](https://jaoafb.github.io/lexa./#/lgpd) |
+| Lei de Registros Públicos | LRP | [Consultar](https://jaoafb.github.io/lexa./#/registros-publicos) |
+| Lei de Alimentos | LA | [Consultar](https://jaoafb.github.io/lexa./#/alimentos) |
+| Lei do Bem de Família | LBF | [Consultar](https://jaoafb.github.io/lexa./#/bem-familia) |
+| Marco Civil da Internet | MCI | [Consultar](https://jaoafb.github.io/lexa./#/marco-civil) |
+| Lei de Direitos Autorais | LDA | [Consultar](https://jaoafb.github.io/lexa./#/direitos-autorais) |
+| Lei da ADI e ADC | LADI | [Consultar](https://jaoafb.github.io/lexa./#/adi-adc) |
+| Lei da ADPF | LADPF | [Consultar](https://jaoafb.github.io/lexa./#/adpf) |
+| Lei do Mandado de Segurança | LMS | [Consultar](https://jaoafb.github.io/lexa./#/mandado-seguranca) |
+| Lei do Mandado de Injunção | LMI | [Consultar](https://jaoafb.github.io/lexa./#/mandado-injuncao) |
+| Lei do Habeas Data | LHD | [Consultar](https://jaoafb.github.io/lexa./#/habeas-data) |
+| Lei da Ação Popular | LAP | [Consultar](https://jaoafb.github.io/lexa./#/acao-popular) |
+| Lei das Súmulas Vinculantes | LSV | [Consultar](https://jaoafb.github.io/lexa./#/lei-sumulas-vinculantes) |
+| Lei de Acesso à Informação | LAI | [Consultar](https://jaoafb.github.io/lexa./#/lai) |
+| Lei de Drogas | LD | [Consultar](https://jaoafb.github.io/lexa./#/drogas) |
+| Lei dos Crimes Hediondos | LCH | [Consultar](https://jaoafb.github.io/lexa./#/hediondos) |
+| Lei dos Juizados Especiais | LJE | [Consultar](https://jaoafb.github.io/lexa./#/juizados-especiais) |
+| Lei das Contravenções Penais | LCP | [Consultar](https://jaoafb.github.io/lexa./#/contravencoes) |
+| Lei de Abuso de Autoridade | LAA | [Consultar](https://jaoafb.github.io/lexa./#/abuso-autoridade) |
+| Lei de Organizações Criminosas | LOC | [Consultar](https://jaoafb.github.io/lexa./#/org-criminosas) |
+| Lei de Lavagem de Capitais | LLC | [Consultar](https://jaoafb.github.io/lexa./#/lavagem-capitais) |
+| Lei de Interceptação Telefônica | LIT | [Consultar](https://jaoafb.github.io/lexa./#/interceptacao) |
+| Lei da Prisão Temporária | LPT | [Consultar](https://jaoafb.github.io/lexa./#/prisao-temporaria) |
+| Lei dos Crimes de Tortura | LCT | [Consultar](https://jaoafb.github.io/lexa./#/tortura) |
+| Lei do Racismo | LRac | [Consultar](https://jaoafb.github.io/lexa./#/racismo) |
+| Lei dos Crimes Ambientais | LCA | [Consultar](https://jaoafb.github.io/lexa./#/crimes-ambientais) |
+| Lei da Ação Civil Pública | LACP | [Consultar](https://jaoafb.github.io/lexa./#/acao-civil-publica) |
+| Lei de Execução Fiscal | LEF | [Consultar](https://jaoafb.github.io/lexa./#/execucao-fiscal) |
+| Lei dos Juizados Especiais Federais | LJEF | [Consultar](https://jaoafb.github.io/lexa./#/jef) |
+| Lei dos Juizados Especiais da Fazenda Pública | LJEFaz | [Consultar](https://jaoafb.github.io/lexa./#/jefaz) |
+| Lei de Arbitragem | LArb | [Consultar](https://jaoafb.github.io/lexa./#/arbitragem) |
+| Lei de Mediação | LMed | [Consultar](https://jaoafb.github.io/lexa./#/mediacao) |
+| Lei do Processo Administrativo Federal | LPA | [Consultar](https://jaoafb.github.io/lexa./#/processo-adm) |
+| Regime Jurídico dos Servidores Públicos | RJU | [Consultar](https://jaoafb.github.io/lexa./#/rju) |
+| Lei de Responsabilidade Fiscal | LRF | [Consultar](https://jaoafb.github.io/lexa./#/lrf) |
+| Lei de Concessões e Permissões | LCon | [Consultar](https://jaoafb.github.io/lexa./#/concessoes) |
+| Lei das Parcerias Público-Privadas | LPPP | [Consultar](https://jaoafb.github.io/lexa./#/ppp) |
+| Lei Anticorrupção | LAC | [Consultar](https://jaoafb.github.io/lexa./#/anticorrupcao) |
+| Lei das Estatais | LEst | [Consultar](https://jaoafb.github.io/lexa./#/estatais) |
+| Lei de Desapropriação | LDes | [Consultar](https://jaoafb.github.io/lexa./#/desapropriacao) |
+| Lei de Falências e Recuperação Judicial | LRF-E | [Consultar](https://jaoafb.github.io/lexa./#/falencias) |
+| Lei das Sociedades por Ações | LSA | [Consultar](https://jaoafb.github.io/lexa./#/lei-sa) |
+| Lei do Cheque | LCh | [Consultar](https://jaoafb.github.io/lexa./#/cheque) |
+| Lei das Duplicatas | LDup | [Consultar](https://jaoafb.github.io/lexa./#/duplicatas) |
+| Lei da Liberdade Econômica | LLE | [Consultar](https://jaoafb.github.io/lexa./#/liberdade-economica) |
+| Lei de Benefícios da Previdência Social | LBPS | [Consultar](https://jaoafb.github.io/lexa./#/beneficios-prev) |
+| Lei de Custeio da Previdência Social | LCPS | [Consultar](https://jaoafb.github.io/lexa./#/custeio-prev) |
+| Lei Orgânica da Assistência Social | LOAS | [Consultar](https://jaoafb.github.io/lexa./#/loas) |
+| Lei do FGTS | LFGTS | [Consultar](https://jaoafb.github.io/lexa./#/fgts) |
+| Lei de Greve | LGr | [Consultar](https://jaoafb.github.io/lexa./#/greve) |
+| Lei do Trabalho Doméstico | LTD | [Consultar](https://jaoafb.github.io/lexa./#/trabalho-domestico) |
+| Lei do Estágio | LEstG | [Consultar](https://jaoafb.github.io/lexa./#/estagio) |
+| Lei Kandir (ICMS) | LC87 | [Consultar](https://jaoafb.github.io/lexa./#/kandir) |
+| Lei do ISS | LC116 | [Consultar](https://jaoafb.github.io/lexa./#/iss) |
+| Política Nacional do Meio Ambiente | PNMA | [Consultar](https://jaoafb.github.io/lexa./#/pnma) |
+| Lei das Eleições | LEl | [Consultar](https://jaoafb.github.io/lexa./#/eleicoes) |
+| Lei das Inelegibilidades | LIneg | [Consultar](https://jaoafb.github.io/lexa./#/inelegibilidades) |
 | Súmulas Vinculantes do STF | SV | [Consultar as súmulas](https://jaoafb.github.io/lexa./#/sv) |
 | Emendas Constitucionais nº 1–141 | EC | [Consultar as emendas](https://jaoafb.github.io/lexa./#/emendas) |
 

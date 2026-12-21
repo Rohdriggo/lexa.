@@ -1,6 +1,6 @@
 # Manutenção do Lexa
 
-A biblioteca reúne 42 legislações federais (13 coleções originais com PDFs arquivados + 13 códigos e 16 estatutos incorporados diretamente via HTML oficial do Planalto), com Constituição e ADCT, além de súmulas vinculantes do STF e das Emendas Constitucionais nº 1–141. Veja o [acervo no guia de consulta](../consulta/GUIA-DE-CONSULTA.md#acervo).
+A biblioteca reúne 101 legislações federais (13 coleções originais com PDFs arquivados + 13 códigos, 16 estatutos e 59 leis federais essenciais incorporados diretamente via HTML oficial do Planalto), com Constituição e ADCT, além de súmulas vinculantes do STF e das Emendas Constitucionais nº 1–141. Veja o [acervo no guia de consulta](../consulta/GUIA-DE-CONSULTA.md#acervo).
 
 O fluxo corrente de redações anteriores está em [HTML simples](../redacoes-anteriores/REDACOES-ANTERIORES-SIMPLES.md); as responsabilidades das pastas e a preservação externa estão em [Estrutura](ESTRUTURA.md).
 
@@ -152,14 +152,14 @@ O PDF completo `sources/clt.pdf` tem 205 páginas e inclui o art. 922 e os anexo
 
 Para reimportar esse PDF, use `python3 scripts/import_pdfs.py --only clt`. Rubricas em negrito são preservadas como títulos dos dispositivos; a referência “Capítulo I do CPC” no art. 896 permanece no parágrafo correspondente, sem ser tomada como capítulo da CLT. São verificadas a cobertura dos 922 números-base, as entradas com letras e a preservação de notas e riscados. A biblioteca e o monitor passam a incluir treze legislações, além das súmulas.
 
-## Expansão de Códigos e Estatutos via HTML oficial (21/12/2026)
+## Expansão de Códigos, Estatutos e Leis Essenciais via HTML oficial (21/12/2026)
 
-Foram incorporados **13 códigos** (`ctb`, `eleitoral`, `florestal`, `cpm`, `cppm`, `lpi`, `cba`, `mineracao`, `aguas`, `telecomunicacoes`, `fauna`, `sanitario-df`, `conduta-aaf`) e **16 estatutos** (`eoab`, `cidade`, `desarmamento`, `migracao`, `idoso`, `igualdade-racial`, `indio`, `juventude`, `metropole`, `militares`, `museus`, `microempresa`, `pessoa-cancer`, `pcd`, `refugiados`, `terra`) diretamente a partir das páginas oficiais do Planalto, sem exigir PDF arquivado em `sources/` e sem alterar os 13 textos originais, PDFs ou artefatos de Redações anteriores.
+Foram incorporados **13 códigos**, **16 estatutos** e **59 leis federais essenciais** (totalizando 88 novas legislações e 101 no acervo) diretamente a partir das páginas oficiais do Planalto, sem exigir PDF arquivado em `sources/` e sem alterar os 13 textos originais, PDFs ou artefatos de Redações anteriores.
 
-- **Marcadores literais do Planalto:** `scripts/official_html.py` reconhece `At.`/`Ar.` (arts. 248 e 373 do Código Eleitoral) e `Art .` com espaço antes do ponto (Estatuto dos Militares) sem alterar o texto literal da fonte.
-- **Alterações citadas (`quoted_amendments`):** `migracao` mantém o art. 232-A do CP dentro do art. 115; `pcd` mantém o art. 1.783-A do CC dentro do art. 116.
+- **Marcadores literais do Planalto:** `scripts/official_html.py` reconhece `At.`/`Ar.` (arts. 248 e 373 do Código Eleitoral), `Art .` com espaço antes do ponto (Estatuto dos Militares) e espaço interno em número seguido de ponto (`Art. 5 7.` na LGPD) sem alterar o texto literal da fonte.
+- **Alterações citadas (`quoted_amendments`) e blocos repetidos (`repeated_article_range`):** `migracao` (art. 115 → CP 232-A), `pcd` (art. 116 → CC 1.783-A), `alimentos` (art. 19 → 921), `hediondos` (art. 6 → CP 159–270), `org-criminosas` (art. 24 → CP 288) e `duplicatas` (`repeated_article_range: [15, 18]`).
 - **Integridade de Redações anteriores:** `scripts/previous-wordings-release.mjs` continua validando o SHA-256 exato do subconjunto das 13 normas cobertas por `data/previous-wordings/release.json`.
-- **Conferência diária da Câmara:** `ctb` foi incluído em `scripts/camara_sources.py`; as demais 28 normas novas permanecem com `"daily_camara": false` em `monitor/sources.json` até o mapeamento e conferência das respectivas URLs `normaatualizada` na Câmara (observando que `conduta-aaf` é Exposição de Motivos do Executivo e não integra o `legin` da Câmara).
+- **Conferência diária da Câmara:** `ctb` foi incluído em `scripts/camara_sources.py` (14 normas monitoradas diariamente); as demais 87 normas novas permanecem com `"daily_camara": false` em `monitor/sources.json` até o mapeamento e conferência das respectivas URLs `normaatualizada` na Câmara (observando que `conduta-aaf` é Exposição de Motivos do Executivo e não integra o `legin` da Câmara).
 
 ## Carregamento e desempenho
 
