@@ -471,15 +471,16 @@ export function reader(code, requested, params, context) {
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const key=code.id+'/'+b.dataset.save;state.saved=state.saved.includes(key)?state.saved.filter(x=>x!==key):[...state.saved,key];try{localStorage.setItem('lexa-saved',JSON.stringify(state.saved));toast(state.saved.includes(key)?(isSumula?'Súmula salva neste dispositivo':'Artigo salvo neste dispositivo'):'Marcação removida');}catch{toast('Marcação temporária: armazenamento indisponível');}draw();});
   document.querySelectorAll('[data-note-new]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteNew;if(editingNotes.get(id)==='new'){editingNotes.delete(id);pendingAnchors.delete(id);}else{pendingAnchors.delete(id);editingNotes.set(id,'new');}draw();if(editingNotes.get(id)==='new')document.querySelector(`[data-note-input="${id}"]`)?.focus();});
   document.querySelectorAll('[data-note-clear-anchor]').forEach(b=>b.onclick=()=>{pendingAnchors.delete(b.dataset.noteClearAnchor);draw();});
-  document.querySelectorAll('[data-note-balloon],[data-note-collapse]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteBalloon||b.dataset.noteCollapse,noteId=b.dataset.noteId,token=`${id}:${noteId}`;if(expandedNotes.has(token))expandedNotes.delete(token);else expandedNotes.add(token);draw();document.querySelector(`[data-note-balloon="${id}"][data-note-id="${CSS.escape(noteId)}"]`)?.focus({preventScroll:true});});
+  document.querySelectorAll('[data-note-balloon],[data-note-collapse]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteBalloon||b.dataset.noteCollapse,noteId=b.dataset.noteId,token=`${id}:${noteId}`;if(expandedNotes.has(token)){expandedNotes.delete(token);if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId)hoveredNote=null;}else expandedNotes.add(token);draw();document.querySelector(`[data-note-balloon="${id}"][data-note-id="${CSS.escape(noteId)}"]`)?.focus({preventScroll:true});});
   document.querySelectorAll('[data-note-balloon],[data-note-box]').forEach(el=>{
    const id=el.dataset.noteBalloon||el.dataset.noteBox,noteId=el.dataset.noteId;
    if(!id||!noteId)return;
    const onEnter=()=>{hoveredNote={articleId:id,noteId};syncArticleHighlights(id);};
+   const onFocus=()=>{if(el.matches(':focus-visible'))onEnter();};
    const onLeave=()=>{if(hoveredNote?.articleId===id&&hoveredNote?.noteId===noteId){hoveredNote=null;syncArticleHighlights(id);}};
    el.addEventListener('mouseenter',onEnter);
    el.addEventListener('mouseleave',onLeave);
-   el.addEventListener('focusin',onEnter);
+   el.addEventListener('focusin',onFocus);
    el.addEventListener('focusout',onLeave);
   });
   document.querySelectorAll('[data-note-edit]').forEach(b=>b.onclick=()=>{const id=b.dataset.noteEdit,noteId=b.dataset.noteId;editingNotes.set(id,noteId);expandedNotes.add(`${id}:${noteId}`);draw();document.querySelector(`[data-note-input="${id}"]`)?.focus();});
