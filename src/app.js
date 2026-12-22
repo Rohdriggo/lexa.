@@ -46,7 +46,7 @@ document.querySelector('.skip-link').addEventListener('click',event=>{event.prev
 const historyArticleIds=new Set([...recordedUpdates.flatMap(event=>event.changes.map(change=>event.codeId+'/'+change.articleId)),...collections.flatMap(code=>(code.changedArticleIds||[]).map(id=>code.id+'/'+id))]);
 
 function readerServices(){
- return {app,readingPreferences,storageWrite,historyArticleIds,toast,
+ return {app,readingPreferences,storageWrite,historyArticleIds,toast,loadIndexes:loadSearchIndexes,
   copyContent:(text,button,message)=>copyContent(text,button,message,toast),
   state:{get saved(){return saved;},set saved(value){saved=value;},
    get notes(){return notes;},set notes(value){notes=value;},

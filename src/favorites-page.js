@@ -1,6 +1,7 @@
 import {escape,codeHref} from './presentation.js';
 import {collections,normalize,articleById,articleLabel,searchLibraryReferences} from './data.js';
 import {buildBackup,parseBackup,mergeBackup,deleteNote,getArticleNotes,countNotes,formatNoteDateTime} from './user-notes.js';
+import {renderNoteTextWithRefs,setupReferencePreview} from './note-references.js';
 
 export function createFavoritesPage({app,getSaved,setSaved,getNotes=()=>({}),setNotes=()=>{},getMarks=()=>({}),setMarks=()=>{},loadIndexes=async()=>{},storageWrite,toast,setCleanup}){
 const favoritesView={query:'',filter:'all',scroll:0,href:null};
@@ -56,7 +57,7 @@ function favoritesPage(params=new URLSearchParams()){
    const label=article?articleLabel(article):key;
    const paragraph=article?.paragraphs.find(p=>p.runs.some(run=>!run.deleted&&run.text.trim()));
    const preview=paragraph?.runs.filter(run=>!run.deleted).map(run=>run.text).join('')||article?.text||'';
-   const noteBlock=noteList.length?`<div class="favorite-notes-list">${noteList.map(n=>{const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;const quoteBlock=n.anchor?.quote?`<blockquote class="favorite-note-quote">“${escape(n.anchor.quote.slice(0,180))}${n.anchor.quote.length>180?'…':''}”</blockquote>`:'';return `<div class="favorite-note-preview"><span class="favorite-note-tag">${escape(displayTitle)}${stamp?' - '+escape(stamp):''}</span>${quoteBlock}<p>${escape(n.text)}</p></div>`;}).join('')}</div>`:'';
+   const noteBlock=noteList.length?`<div class="favorite-notes-list">${noteList.map(n=>{const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;const quoteBlock=n.anchor?.quote?`<blockquote class="favorite-note-quote">“${escape(n.anchor.quote.slice(0,180))}${n.anchor.quote.length>180?'…':''}”</blockquote>`:'';return `<div class="favorite-note-preview"><span class="favorite-note-tag">${escape(displayTitle)}${stamp?' - '+escape(stamp):''}</span>${quoteBlock}<p>${renderNoteTextWithRefs(n.text)}</p></div>`;}).join('')}</div>`:'';
    const actions=`${isSaved?`<button data-remove-favorite="${escape(key)}" aria-label="Remover favorito ${escape(label)}${code?' de '+escape(code.short):''}">Remover</button>`:''}${noteList.length?`<button class="remove-note-btn" data-remove-note="${escape(key)}" aria-label="Remover ${noteList.length>1?'anotações':'anotação'} ${escape(label)}${code?' de '+escape(code.short):''}">${noteList.length>1?`Remover anotações (${noteList.length})`:'Remover anotação'}</button>`:''}`;
    return `<li class="favorite-entry"><div>${article?`<a class="favorite-link" href="${codeHref(code,article.id)}"><strong>${escape(label)}</strong><span aria-hidden="true">→</span></a>${['cancelled','pending','suspended'].includes(article.status)?`<small class="favorite-status">${{cancelled:'Cancelada',pending:'Pendente de publicação',suspended:'Suspensa'}[article.status]} — conforme indicado na edição</small>`:''}<p>${escape(preview.slice(0,220))}${preview.length>220?'…':''}</p>${noteBlock}<a class="favorite-open" href="${codeHref(code,article.id)}" aria-label="Abrir ${escape(label)} de ${escape(code.short)}">Abrir ${escape(code.short)} ↗</a>`:`<strong>${escape(label)}</strong><small class="favorite-status">Indisponível nesta edição</small><p>Esta referência não foi encontrada na edição atual. A marcação foi mantida para sua conferência.</p>${noteBlock}`}</div>${actions}</li>`;
   }).join('')}</ul></section>`).join(''):`<div class="favorites-empty"><span aria-hidden="true">☆</span><h2>${all.length?'Nenhum favorito encontrado':'Nenhum favorito salvo'}</h2><p>${all.length?'Tente o nome da norma, o número ou uma palavra do texto ou anotação.':'Use a estrela ou o ícone de lápis (✎) ao lado de um artigo ou súmula para salvá-lo neste navegador.'}</p><a href="#">Voltar à biblioteca</a></div>`;
@@ -130,7 +131,8 @@ function favoritesPage(params=new URLSearchParams()){
   }
  };
  input.addEventListener('input',()=>{favoritesView.query=input.value;favoritesView.scroll=0;favoritesView.href=null;const query=new URLSearchParams();if(input.value)query.set('q',input.value);history.replaceState(history.state,'','#/favoritos'+(query.size?'?'+query:''));draw();});
- setCleanup(()=>{clearTimeout(undoTimer);favoritesView.query=input.value;favoritesView.scroll=scrollY;favoritesView.href=document.activeElement?.closest('.favorite-link,.favorite-open')?.getAttribute('href')||null;});
+ const cleanupRefPreview=setupReferencePreview({root:app,loadIndexes});
+ setCleanup(()=>{cleanupRefPreview();clearTimeout(undoTimer);favoritesView.query=input.value;favoritesView.scroll=scrollY;favoritesView.href=document.activeElement?.closest('.favorite-link,.favorite-open')?.getAttribute('href')||null;});
  draw();showUndo();
  requestAnimationFrame(()=>{if(!document.querySelector('.favorites-page'))return;window.scrollTo({top:favoritesView.scroll,behavior:'instant'});if(favoritesView.href)[...document.querySelectorAll('.favorite-link,.favorite-open')].find(link=>link.getAttribute('href')===favoritesView.href)?.focus({preventScroll:true});});
 }

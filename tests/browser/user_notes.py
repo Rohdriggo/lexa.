@@ -228,6 +228,28 @@ def main():
             assert page.locator('#art-2 .user-mark-note').count() >= 1
             assert page.locator('#art-2 .legal-unit[data-p-index="0"]').inner_text() == official_civil_2
 
+            # 6c. Clickable legal mentions inside notes with hover preview popover and direct navigation
+            page.locator('#art-2 .article-note-add-chip').click()
+            page.locator('[data-note-title="2"]').fill('Remissões')
+            page.locator('[data-note-input="2"]').fill('Conferir (CC Art. 15) e também SV 13.')
+            page.locator('[data-note-save="2"]').click()
+
+            cc15_link = page.locator('#art-2 .article-note-text a.note-ref-link[href="#/civil/15"]')
+            assert cc15_link.count() == 1
+            assert page.locator('#art-2 .article-note-text a.note-ref-link[href="#/sv/13"]').count() == 1
+
+            # Hover over CC Art. 15 -> preview popover opens with Art. 15 text
+            cc15_link.hover()
+            page.wait_for_selector('#ref-preview-popover:not([hidden]) .ref-preview-body')
+            preview_text = page.locator('#ref-preview-popover').inner_text()
+            assert 'Art. 15' in preview_text and 'Código Civil' in preview_text, preview_text
+            assert 'tratamento médico' in preview_text.lower() or 'intervenção cirúrgica' in preview_text.lower(), preview_text
+
+            # Click the mention -> navigates directly to #/civil/15
+            cc15_link.click()
+            page.wait_for_function("location.hash.includes('/civil/15')")
+            page.wait_for_selector('#art-15')
+
             # 7. Mobile 320px light/dark overflow check
             page.set_viewport_size({'width': 320, 'height': 700})
             for dark in (False, True):

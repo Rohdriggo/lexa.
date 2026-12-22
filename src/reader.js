@@ -6,6 +6,7 @@ import {readerModel} from './reader-model.js';
 import {articleCopyText} from './copy.js';
 import {getArticleNotes,addNote,updateNote,deleteNote,defaultNoteTitle,formatNoteDateTime,generateNoteId,getArticleMarks,toggleMark,clearMarksInRange} from './user-notes.js';
 import {captureSelectionAnchor,decorateArticleMarks,highlightLinkedNotes} from './text-marks.js';
+import {renderNoteTextWithRefs,setupReferencePreview} from './note-references.js';
 import {sectionPath,unitKind} from './structure.js';
 import {normalize,searchArticles,articleById,articleLabel,parseReference,searchLibraryReferences} from './data.js';
 import {escape,number,codeHref,feedbackHref,collectionDate,editionSource,articleEditionSource,editionProviderName,sourcePanel,highlight,sectionHeadings} from './presentation.js';
@@ -304,8 +305,8 @@ export function reader(code, requested, params, context) {
   document.addEventListener('selectionchange',scheduleSelectionCheck);
   document.addEventListener('mousedown',onSelectionMouseDown);
   window.addEventListener('scroll',hideSelectionToolbar,{passive:true});
-  const cleanupSelection=state.cleanupReader;
-  state.cleanupReader=()=>{
+   const cleanupSelection=state.cleanupReader;
+   state.cleanupReader=()=>{
    clearTimeout(selectionTimer);
    document.removeEventListener('mouseup',scheduleSelectionCheck);
    document.removeEventListener('keyup',onSelectionKey);
@@ -315,6 +316,9 @@ export function reader(code, requested, params, context) {
    cleanupSelection();
   };
  }
+ const cleanupRefPreview=code.kind==='amendment'?()=>{}:setupReferencePreview({root:reading,loadIndexes:context.loadIndexes});
+ const cleanupBeforeRefPreview=state.cleanupReader;
+ state.cleanupReader=()=>{cleanupRefPreview();cleanupBeforeRefPreview();};
  function syncArticleHighlights(articleId){
   const articleEl=document.getElementById('art-'+articleId);
   if(!articleEl)return;
@@ -435,7 +439,7 @@ export function reader(code, requested, params, context) {
     const stamp=formatNoteDateTime(n.updatedAt||n.createdAt);
     const displayTitle=n.title.startsWith('Anotação Pessoal - ')?'Anotação Pessoal':n.title;
     const quoteMarkup=n.anchor?.quote?`<blockquote class="article-note-quote">“${escape(n.anchor.quote.slice(0,220))}${n.anchor.quote.length>220?'…':''}”</blockquote>`:'';
-    return `<section class="article-note-box" data-note-box="${a.id}" data-note-id="${escape(n.id)}" aria-label="${escape(displayTitle)}"><div class="article-note-head"><div><strong class="article-note-title">${escape(displayTitle)}</strong>${stamp?`<span class="article-note-date"> - ${escape(stamp)}</span>`:''}</div><div class="article-note-inline-actions"><button type="button" data-note-edit="${a.id}" data-note-id="${escape(n.id)}">Editar</button><button type="button" data-note-delete="${a.id}" data-note-id="${escape(n.id)}">Excluir</button><button type="button" data-note-collapse="${a.id}" data-note-id="${escape(n.id)}">Recolher</button></div></div>${quoteMarkup}<p class="article-note-text">${escape(n.text)}</p></section>`;
+    return `<section class="article-note-box" data-note-box="${a.id}" data-note-id="${escape(n.id)}" aria-label="${escape(displayTitle)}"><div class="article-note-head"><div><strong class="article-note-title">${escape(displayTitle)}</strong>${stamp?`<span class="article-note-date"> - ${escape(stamp)}</span>`:''}</div><div class="article-note-inline-actions"><button type="button" data-note-edit="${a.id}" data-note-id="${escape(n.id)}">Editar</button><button type="button" data-note-delete="${a.id}" data-note-id="${escape(n.id)}">Excluir</button><button type="button" data-note-collapse="${a.id}" data-note-id="${escape(n.id)}">Recolher</button></div></div>${quoteMarkup}<p class="article-note-text">${renderNoteTextWithRefs(n.text)}</p></section>`;
    }).join('');
    const editorAnchor=editMode==='new'?pendingAnchors.get(a.id):editingItem?.anchor;
    const editorQuoteMarkup=editorAnchor?.quote?`<div class="article-note-anchor-preview"><span>Trecho selecionado: “${escape(editorAnchor.quote.slice(0,180))}${editorAnchor.quote.length>180?'…':''}”</span>${editMode==='new'?`<button type="button" data-note-clear-anchor="${a.id}">Remover vínculo</button>`:''}</div>`:'';

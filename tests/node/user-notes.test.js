@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+ findNoteReferences,
+ renderNoteTextWithRefs,
+} from '../../src/note-references.js';
+import {
  parseNotes,
  addNote,
  updateNote,
@@ -145,4 +149,20 @@ test('toggleMark, clearMarksInRange, anchor em notas e backup de marcações fun
  const merged = mergeBackup({ saved: [], notes: {}, marks: {} }, parsed);
  assert.equal(merged.addedMarks, 2);
  assert.equal(merged.notes['civil/2'][0].anchor.start, 40);
+});
+
+test('findNoteReferences e renderNoteTextWithRefs detectam menções naturais e escapam HTML', () => {
+ const sample = 'Ver (CC Art. 15), Art. 5º da CF, CP art. 121, SV 13, ADCT art. 1 e <script>alert(1)</script>.';
+ const refs = findNoteReferences(sample);
+ assert.deepEqual(
+  refs.map(r => `${r.codeId}/${r.articleId}`),
+  ['civil/15', 'cf/5', 'penal/121', 'sv/13', 'cf/adct-1'],
+ );
+ const html = renderNoteTextWithRefs(sample);
+ assert.match(html, /<a class="note-ref-link" href="#\/civil\/15"[^>]*>CC Art\. 15<\/a>/);
+ assert.match(html, /<a class="note-ref-link" href="#\/sv\/13"[^>]*>SV 13<\/a>/);
+ assert.doesNotMatch(html, /<script>/);
+ assert.match(html, /&lt;script&gt;/);
+ // Texto comum sem referência não vira link
+ assert.deepEqual(findNoteReferences('Revisar prova dia 15/12 às 10h.'), []);
 });
