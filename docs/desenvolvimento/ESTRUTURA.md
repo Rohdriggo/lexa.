@@ -30,7 +30,7 @@ O Lexa é um site estático: o navegador recebe a interface e a base de leitura,
 | `public/` | Ícones e manifesto da PWA | Atualizar os recursos de instalação aqui |
 | `src/pwa.js` e `src/sw.js` | Instalação, leitura offline e atualização da PWA | Editar o worker de origem; sua versão é gerada no build |
 | `data/archive/` | Dados derivados dos PDFs de referência | Preservar para comparação e testes; não são cópias redundantes da edição oficial |
-| `data/official/` | Dados derivados oficiais usados pelo leitor | Gerados pelos conversores e incorporados após revisão |
+| `data/official/` | Dados derivados oficiais usados pelo leitor (legislações + `tribunal-sumulas.js` com STJ, STF e TST) | Gerados pelos conversores e incorporados após revisão |
 | `data/history/` | Versões e diferenças registradas | Geradas junto com as propostas de atualização |
 | `sources/` | PDFs e manifestos de procedência | Preservar os originais e seus hashes |
 | `monitor/official/` | Capturas estruturadas primárias do monitor | Texto, blocos e hashes usados na conversão; não equivalem aos HTMLs locais |

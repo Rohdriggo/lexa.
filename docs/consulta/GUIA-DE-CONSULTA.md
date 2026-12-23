@@ -125,6 +125,13 @@ O Lexa é uma biblioteca gratuita para consultar legislação federal no computa
 | Protocolo Não é Não | LNEN | [Consultar](https://jaoafb.github.io/lexa./#/nao-e-nao) |
 | Lei do Minuto Seguinte | LMSeg | [Consultar](https://jaoafb.github.io/lexa./#/minuto-seguinte) |
 | Súmulas Vinculantes do STF | SV | [Consultar as súmulas](https://jaoafb.github.io/lexa./#/sv) |
+| Súmulas do STJ | STJ | [Consultar](https://jaoafb.github.io/lexa./#/stj) |
+| Súmulas do STF (não vinculantes) | STF | [Consultar](https://jaoafb.github.io/lexa./#/stf) |
+| Súmulas do TST | TST | [Consultar](https://jaoafb.github.io/lexa./#/tst) |
+| OJs da SBDI-1 do TST | OJ-SDI1 | [Consultar](https://jaoafb.github.io/lexa./#/oj-sdi1) |
+| OJs Transitórias da SBDI-1 do TST | OJ-SDI1T | [Consultar](https://jaoafb.github.io/lexa./#/oj-sdi1t) |
+| OJs da SBDI-2 do TST | OJ-SDI2 | [Consultar](https://jaoafb.github.io/lexa./#/oj-sdi2) |
+| OJs da SDC do TST | OJ-SDC | [Consultar](https://jaoafb.github.io/lexa./#/oj-sdc) |
 | Emendas Constitucionais nº 1–141 | EC | [Consultar as emendas](https://jaoafb.github.io/lexa./#/emendas) |
 
 O **ADCT** reúne disposições transitórias da Constituição e tem numeração própria. As **súmulas vinculantes** são enunciados do Supremo Tribunal Federal com efeito vinculante nos termos da Constituição.

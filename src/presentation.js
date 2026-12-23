@@ -28,6 +28,8 @@ export function articleEditionSource(source,article){
 
 export function editionProviderName(source,code){
  if(source.provider==='camara'||code.kind==='amendment')return 'Câmara dos Deputados';
+ if(source.provider==='stj')return 'STJ';
+ if(source.provider==='tst')return 'TST';
  return code.kind==='sumulas'?'STF':'Planalto';
 }
 

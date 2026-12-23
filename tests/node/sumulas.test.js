@@ -4,12 +4,13 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {collections,codes,normalize,articleLabel,searchArticles,articleById} from '../../src/data.js';
 import {sumulas} from '../../data/archive/sumulas.js';
+import {tribunalSumulas} from '../../data/official/tribunal-sumulas.js';
 const sv={...sumulas[0],articles:sumulas[0].articles.map(a=>({...a,text:a.paragraphs.map(p=>p.runs.map(r=>r.text).join('')).join('\n'),searchText:normalize([...a.paragraphs,...a.notes].map(p=>p.runs.map(r=>r.text).join('')).join('\n'))}))};
 
 test('PDF novo preservado, 63 identidades próprias, sem misturar com as legislações',()=>{
  const sources=JSON.parse(readFileSync(new URL('../../monitor/sources.json',import.meta.url),'utf8'));
  assert.equal(codes.length,sources.length);
- assert.equal(collections.length,sources.length+1);
+ assert.equal(collections.length,sources.length+1+tribunalSumulas.length);
  assert.equal(sv.articles.length,63);
  assert.deepEqual(sv.articles.map(a=>a.id),Array.from({length:63},(_,i)=>String(i+1)));
  const manifest=JSON.parse(readFileSync(new URL('../../sources/sumulas-manifest.json',import.meta.url)));
@@ -56,3 +57,21 @@ test('situações do documento preservadas sem confundir precedentes com enuncia
   }
  }else assert.equal(active.source.kind,'supplied_pdf');
  });
+
+test('súmulas do STJ, STF, TST e OJs do TST integram o acervo com ramos, cancelamentos e busca',()=>{
+ const stj=collections.find(c=>c.id==='stj');
+ const stf=collections.find(c=>c.id==='stf');
+ const tst=collections.find(c=>c.id==='tst');
+ const sdi1=collections.find(c=>c.id==='oj-sdi1');
+ assert.equal(stj.articles.length,676);
+ assert.equal(stf.articles.length,736);
+ assert.ok(tst.articles.length>=460);
+ assert.ok(sdi1.articles.length>=420);
+ assert.equal(articleById(stj,'61').status,'cancelled');
+ assert.equal(articleById(stf,'619').status,'cancelled');
+ assert.equal(articleLabel(articleById(stj,'385')),'Súmula 385');
+ assert.equal(articleLabel(articleById(sdi1,'394')),'OJ 394');
+ assert.deepEqual(searchArticles(stj,'Súmula 385 STJ').map(a=>a.id),['385']);
+ assert.deepEqual(searchArticles(tst,'Súmula 331 TST').map(a=>a.id),['331']);
+ assert.deepEqual(searchArticles(sdi1,'OJ 394 SDI-1').map(a=>a.id),['394']);
+});

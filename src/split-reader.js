@@ -23,7 +23,7 @@ function renderArticleCard(code, article, isTarget) {
 }
 
 export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
- const pane = document.createElement('aside');
+ const pane = document.createElement('section');
  pane.id = 'split-reader-pane';
  pane.className = 'split-reader-pane';
  pane.setAttribute('aria-label', 'Leitura comparada');

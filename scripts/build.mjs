@@ -9,6 +9,7 @@ import {imported} from '../data/archive/legislation.js';
 import {officialImported} from '../data/official/legislation.js';
 import {sumulas} from '../data/archive/sumulas.js';
 import {officialSumulas} from '../data/official/sumulas.js';
+import {tribunalSumulas} from '../data/official/tribunal-sumulas.js';
 import {updateHistory} from '../data/history/legislation.js';
 import {sumulaUpdates} from '../data/history/sumulas.js';
 const root=new URL('../',import.meta.url);
@@ -22,7 +23,7 @@ export async function buildPackage({css:cssOverride,history:historyOverride,legi
  const history=historyOverride??[...updateHistory,...sumulaUpdates];
  if(constitutionPreview&&constitutionPreview.source?.provider!=='camara')throw new Error('Fonte inválida para a prévia constitucional.');
  const legislation=constitutionPreview?{...officialImported,cf:constitutionPreview}:officialImported;
- const norms=[...catalog.map(code=>({...code,...(legislation[code.id]||imported[code.id])})),...(officialSumulas.length?officialSumulas:sumulas)];
+ const norms=[...catalog.map(code=>({...code,...(legislation[code.id]||imported[code.id])})),...(officialSumulas.length?officialSumulas:sumulas),...tribunalSumulas];
  const metadata=norms.map(norm=>{
   const {articles,sections,introductions,...fields}=norm;
   return {...fields,articleCount:articles.length,...asset(norm.id,norm),search:asset('search-'+norm.id,createSearchIndex(norm)),changedArticleIds:[...new Set(history.filter(event=>event.codeId===norm.id).flatMap(event=>event.changes.map(change=>change.articleId)))]};

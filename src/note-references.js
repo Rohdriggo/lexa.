@@ -23,11 +23,15 @@ const ART_WORD = '(?:arts?\\.?|artigos?)\\s*(?:n[º°o.]?\\s*)?';
 // 1) Sigla + Art. N  (e.g. "CC Art. 15", "CF/88, art. 5º", "ADCT art. 1")
 // 2) Art. N [da/do/de] Sigla (e.g. "Art. 15 do CC", "Art. 5º CF", "artigo 186 do CC")
 // 3) SV N / Súmula Vinculante N (e.g. "SV 13", "Súmula Vinculante nº 11")
+// 4) Súmula N STJ/STF/TST & OJ N SDI-1/SDI-2/SDC (e.g. "Súmula 385 STJ", "Súmula 331 do TST", "OJ 394 SDI-1")
 const REF_PATTERN = new RegExp(
  `(?<![\\p{L}\\p{N}])(?:`
  + `(?:(${ALIAS_ALT})\\s*,?\\s*${ART_WORD}(${ART_NUM}))`
  + `|(?:${ART_WORD}(${ART_NUM})\\s*(?:(?:da|do|de)\\s+)?(${ALIAS_ALT}))`
  + `|(?:(?:s[uú]mula\\s+vinculante|sv)\\s*(?:n[º°o.]?\\s*)?(\\d+))`
+ + `|(?:s[uú]mula\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:do|da)\\s+)?(?:stj|stf|tst))`
+ + `|(?:oj\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:da|do)\\s+)?(?:s?b?di-?1t?|s?b?di-?2|sdc))`
+ + `|(?:oj-(?:sdi1t?|sdi2|sdc)\\s*(\\d+))`
  + `)(?![\\p{L}\\p{N}])`,
  'giu'
 );
