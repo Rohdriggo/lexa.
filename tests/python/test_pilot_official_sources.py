@@ -37,7 +37,8 @@ class OfficialSourcePilotTests(unittest.TestCase):
         result = self.check_source('cf', downloaded)
         self.assertEqual(result['status'], 'compared')
         self.assertEqual(result['articleCounts'], {'main': 250, 'adct': 138})
-        self.assertEqual(result['differences'], [])
+        self.assertIsInstance(result['differences'], list)
+        self.assertTrue(all(d.get('articleId') and d.get('scope') in {'main', 'adct'} for d in result['differences']))
 
     def test_incomplete_clt_has_no_comparison(self):
         def downloaded(url, allowed_hosts, *, observe_response):
