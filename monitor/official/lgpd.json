@@ -3,9 +3,9 @@
   "id": "lgpd",
   "name": "Lei Geral de Proteção de Dados",
   "source_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
-  "captured_at": "2026-12-21T16:36:12+00:00",
-  "raw_sha256": "a9451e0757ed8c7d2554de3f80f2eef70bd298debac5a4ddae1067b857c394fa",
-  "semantic_sha256": "f4dc4127cf93d82c1a16d2f6ea925511aaf59dbbc675b432e62b9460ef1f9704",
+  "captured_at": "2026-12-23T15:32:04+00:00",
+  "raw_sha256": "ec5979aab39350cb5d3b88eb8bc4c997df9f47fc02988ef2dc0c133ad7b5b47c",
+  "semantic_sha256": "b781b8a1d7521b586f46b28824c9079eccb76baa530e1e3f11e9a3af9be850f3",
   "article_counts": {
     "main": 65
   },
@@ -3173,7 +3173,7 @@
       ],
       [
         {
-          "text": "Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.452, de 2026)",
+          "text": "Art. 55-A. Fica criada a Agência Nacional de Proteção de Dados (ANPD), autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública, dotada de autonomia funcional, técnica, decisória, administrativa e financeira, com patrimônio próprio e com sede e foro no Distrito Federal, nos termos da Lei nº 13.848, de 25 de junho de 2019. (Redação dada pela Lei nº 15.352, de 2026)",
           "deleted": false
         }
       ],

@@ -3,9 +3,9 @@
   "id": "penal",
   "name": "Código Penal",
   "source_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
-  "captured_at": "2026-10-16T00:33:21+00:00",
-  "raw_sha256": "5886b77315da4642f902bc4e2dab99dbea31571b1b3c1304cdc212716a775f9c",
-  "semantic_sha256": "80a307be51e5db989648162ebbf33fe5877a23722b94976633a023dcc578a89d",
+  "captured_at": "2026-12-23T15:32:04+00:00",
+  "raw_sha256": "3af0b3924ea59ca9b306a6998383246e55070b18535f9c57aab474eab1f9990f",
+  "semantic_sha256": "9c425839d51c71047c95b8d83afee206a46d6991260b5ff21f3d1141293fb3d3",
   "article_counts": {
     "main": 361
   },
@@ -7453,7 +7453,7 @@
       ],
       [
         {
-          "text": "Art. 181 - É isento de pena quem comete qualquer dos crimes previstos neste título, em prejuízo: (Vide Lei nº 10.741, de 2003)",
+          "text": "Art. 181 - É isento de pena quem comete qualquer dos crimes previstos neste título, em prejuízo: (Vide Lei nº 10.741, de 2003) (Vide ADPF 1185) (Vide ADPF 1241)",
           "deleted": false
         }
       ],
@@ -7471,7 +7471,7 @@
       ],
       [
         {
-          "text": "Art. 182 - Somente se procede mediante representação, se o crime previsto neste título é cometido em prejuízo: (Vide Lei nº 10.741, de 2003)",
+          "text": "Art. 182 - Somente se procede mediante representação, se o crime previsto neste título é cometido em prejuízo: (Vide Lei nº 10.741, de 2003) (Vide ADPF 1185) (Vide ADPF 1241)",
           "deleted": false
         }
       ],

@@ -3,9 +3,9 @@
   "id": "clt",
   "name": "Consolidação das Leis do Trabalho",
   "source_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm",
-  "captured_at": "2026-10-16T14:19:55+00:00",
-  "raw_sha256": "dfeac85c94dea156deee60c8cff8149e01b62507c64e5b466ba81db77bc77112",
-  "semantic_sha256": "d7c3621f2543a7a3adb090a4703d2da773bc41eb5e4eb2105e352c3e6a96c88b",
+  "captured_at": "2026-12-23T15:32:04+00:00",
+  "raw_sha256": "2d59f723bd2937afc5c676eca627aee48a5e0f687939312d12f8d2fcdbec7fcc",
+  "semantic_sha256": "777fe552b0131c9fc008ba89c9a0d373c067f7761020a136eadf543c6872c227",
   "article_counts": {
     "main": 922
   },
@@ -44055,7 +44055,7 @@
       ],
       [
         {
-          "text": "§ 1o Sendo escrita, a reclamação deverá conter a designação do juízo, a qualificação das partes, a breve exposição dos fatos de que resulte o dissídio, o pedido, que deverá ser certo, determinado e com indicação de seu valor, a data e a assinatura do reclamante ou de seu representante. (Redação dada pela Lei nº 13.467, de 2017)",
+          "text": "§ 1o Sendo escrita, a reclamação deverá conter a designação do juízo, a qualificação das partes, a breve exposição dos fatos de que resulte o dissídio, o pedido, que deverá ser certo, determinado e com indicação de seu valor, a data e a assinatura do reclamante ou de seu representante. (Redação dada pela Lei nº 13.467, de 2017) (Vide ADI 6002)",
           "deleted": false
         }
       ],
@@ -44073,7 +44073,7 @@
       ],
       [
         {
-          "text": "§ 3o Os pedidos que não atendam ao disposto no § 1o deste artigo serão julgados extintos sem resolução do mérito. (Incluído pela Lei nº 13.467, de 2017)",
+          "text": "§ 3o Os pedidos que não atendam ao disposto no § 1o deste artigo serão julgados extintos sem resolução do mérito. (Incluído pela Lei nº 13.467, de 2017) (Vide ADI 6002)",
           "deleted": false
         }
       ],

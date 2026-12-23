@@ -3,9 +3,9 @@
   "id": "civil",
   "name": "Código Civil",
   "source_url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
-  "captured_at": "2026-10-16T00:33:21+00:00",
-  "raw_sha256": "acd292f668266347611c257a7cc08c069ce5d15cf61c7b41efeb864d893a680a",
-  "semantic_sha256": "1f72229130f25db9a886e27d32905dbe83bb5cce2c1be922cd821cf24489576b",
+  "captured_at": "2026-12-23T15:32:04+00:00",
+  "raw_sha256": "2bb269d88399dabc2eb064f791a9498d6b970fe2b77e8ae560bdb7128d4a90e5",
+  "semantic_sha256": "62adfad434881c32d284d4bf6a9a4e3899fea5258a34951021f83739c8496bc9",
   "article_counts": {
     "main": 2046
   },
@@ -3232,6 +3232,12 @@
       [
         {
           "text": "III - a pretensão do vencedor para haver do vencido o que despendeu em juízo.",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "§ 6º Em 20 (vinte) anos, a pretensão de reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual previstos no Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), na Lei nº 8.069, de 13 de julho de 1990 (Estatuto da Criança e do Adolescente), ou em legislação especial, contado o prazo prescricional a partir da data em que a vítima completar 18 (dezoito) anos. (Incluído pela Lei nº 15.579, de 2026)",
           "deleted": false
         }
       ],

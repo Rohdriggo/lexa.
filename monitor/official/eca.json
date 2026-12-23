@@ -3,9 +3,9 @@
   "id": "eca",
   "name": "Estatuto da Criança e do Adolescente",
   "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
-  "captured_at": "2026-10-16T14:06:19+00:00",
-  "raw_sha256": "3d76ffc9239a3786f56500315f1f3d8434ff5e93fb338fc613d3c4ba6284763e",
-  "semantic_sha256": "a091fd905c5a5b63ff9c6eeb70a22c3300aadea032c6321b7e60b9a93df2b2eb",
+  "captured_at": "2026-12-23T15:32:04+00:00",
+  "raw_sha256": "36ad35bfc17e1f6f6d7cc81b4daf0d1d7edfecd208e93561e30f801ad0eebf48",
+  "semantic_sha256": "c2d8212667f0f11f14381b2118805d584a37fbf473643e31af991bb1106c8968",
   "article_counts": {
     "main": 267
   },
@@ -68,6 +68,12 @@
       [
         {
           "text": "(Vide Lei nº 15.450, de 2026) Vigência",
+          "deleted": false
+        }
+      ],
+      [
+        {
+          "text": "(Vide Lei nº 15.556, de 2026) Vigência",
           "deleted": false
         }
       ],
@@ -2510,12 +2516,24 @@
       [
         {
           "text": "I - ensino fundamental, obrigatório e gratuito, inclusive para os que a ele não tiveram acesso na idade própria;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "I – educação básica obrigatória e gratuita dos 4 (quatro) aos 17 (dezessete) anos de idade, assegurada sua oferta gratuita a todos que a ela não tiveram acesso na idade própria; (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],
       [
         {
           "text": "II - progressiva extensão da obrigatoriedade e gratuidade ao ensino médio;",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "II – (revogado); (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],
@@ -2552,6 +2570,12 @@
       [
         {
           "text": "VII - atendimento no ensino fundamental, através de programas suplementares de material didático-escolar, transporte, alimentação e assistência à saúde.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "VII – atendimento ao educando, em todas as etapas da educação básica, por meio de programas suplementares de material didático-escolar, transporte, alimentação e assistência à saúde. (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],
@@ -2570,6 +2594,12 @@
       [
         {
           "text": "§ 3º Compete ao poder público recensear os educandos no ensino fundamental, fazer-lhes a chamada e zelar, junto aos pais ou responsável, pela freqüência à escola.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "§ 3º Compete ao poder público recensear os educandos da educação básica obrigatória e gratuita dos 4 (quatro) aos 17 (dezessete) anos de idade, fazer-lhes a chamada e zelar, juntamente com os pais ou o responsável, pela frequência à escola. (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],
@@ -2582,6 +2612,12 @@
       [
         {
           "text": "Art. 56. Os dirigentes de estabelecimentos de ensino fundamental comunicarão ao Conselho Tutelar os casos de:",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 56. Os dirigentes de estabelecimentos de educação básica comunicarão ao Conselho Tutelar os casos de: (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],
@@ -2612,6 +2648,12 @@
       [
         {
           "text": "Art. 57. O poder público estimulará pesquisas, experiências e novas propostas relativas a calendário, seriação, currículo, metodologia, didática e avaliação, com vistas à inserção de crianças e adolescentes excluídos do ensino fundamental obrigatório.",
+          "deleted": true
+        }
+      ],
+      [
+        {
+          "text": "Art. 57. O poder público estimulará pesquisas, experiências e novas propostas relativas a calendário, seriação, currículo, metodologia, didática e avaliação, com vistas à inserção de crianças e adolescentes excluídos da educação básica obrigatória. (Redação dada pela Lei nº 15.555, de 2026)",
           "deleted": false
         }
       ],

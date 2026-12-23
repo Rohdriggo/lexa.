@@ -3056,7 +3056,7 @@
     "maria-penha": 10
   },
   "dataSha256": "665598914e2de3d88aca0dfa107c1c2e09fc76398897160f6fb5de87f0c9d53d",
-  "readerSha256": "d6455656ab21a5d81ca121ab2574131d91d45c1633305aef8ccf066041eaa0bc",
+  "readerSha256": "05cf9450efd8b5fcd8c1318a25351ee121aa32b33f29410c92c11ef782f8ff95",
   "readerHashMode": "utf8-lf",
   "validationReport": "experiments/previous-wordings-release/20261021-associations/validation.json",
   "validationSha256": "e4571b0a2397441d698bf39358359038b7a6550763fd7558084a60b0c2b85cf9",
