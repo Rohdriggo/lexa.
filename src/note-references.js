@@ -1,5 +1,5 @@
 import {collections,articleById,articleLabel,parseReference} from './data.js';
-import {escape,codeHref} from './presentation.js';
+import {escape,codeHref,formatLegalOrdinals} from './presentation.js';
 
 function escapeRegex(value) {
  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -88,7 +88,7 @@ function previewParagraphs(article) {
  return article.text ? [article.text.trim()] : [];
 }
 
-export function setupReferencePreview({ root, loadIndexes }) {
+export function setupReferencePreview({ root, loadIndexes, onOpenSide = null }) {
  if (!root) return () => {};
  const popover = document.createElement('div');
  popover.id = 'ref-preview-popover';
@@ -164,11 +164,14 @@ export function setupReferencePreview({ root, loadIndexes }) {
   const paragraphs = previewParagraphs(article);
   const statusMap = { cancelled: 'Cancelada', pending: 'Pendente de publicação', suspended: 'Suspensa' };
   const statusTag = statusMap[article.status] ? `<small class="ref-preview-status">${statusMap[article.status]}</small>` : '';
-  const bodyHtml = paragraphs.length
-   ? paragraphs.slice(0, 6).map(p => `<p>${escape(p)}</p>`).join('') + (paragraphs.length > 6 ? `<p class="ref-preview-more">+ ${paragraphs.length - 6} parágrafo(s)/inciso(s)…</p>` : '')
-   : '<p class="ref-preview-empty">Sem texto disponível para prévia.</p>';
+ const bodyHtml = paragraphs.length
+  ? paragraphs.slice(0, 6).map(p => `<p>${escape(formatLegalOrdinals(p))}</p>`).join('') + (paragraphs.length > 6 ? `<p class="ref-preview-more">+ ${paragraphs.length - 6} parágrafo(s)/inciso(s)…</p>` : '')
+  : '<p class="ref-preview-empty">Sem texto disponível para prévia.</p>';
 
-  popover.innerHTML = `<div class="ref-preview-head"><strong>${escape(label)}</strong><span>${escape(code.name)}</span></div>${statusTag}<div class="ref-preview-body">${bodyHtml}</div><div class="ref-preview-foot"><a class="ref-preview-open" href="${escape(codeHref(code, article.id))}">Abrir dispositivo →</a></div>`;
+  const splitButton = typeof onOpenSide === 'function'
+   ? `<button type="button" class="ref-preview-split" data-ref-split-code="${escape(code.id)}" data-ref-split-article="${escape(article.id)}">Abrir ao lado ◫</button>`
+   : '';
+  popover.innerHTML = `<div class="ref-preview-head"><strong>${escape(label)}</strong><span>${escape(code.name)}</span></div>${statusTag}<div class="ref-preview-body">${bodyHtml}</div><div class="ref-preview-foot">${splitButton}<a class="ref-preview-open" href="${escape(codeHref(code, article.id))}">Abrir dispositivo →</a></div>`;
   positionNear(link);
  }
 
@@ -193,6 +196,15 @@ export function setupReferencePreview({ root, loadIndexes }) {
  };
 
  const onClick = event => {
+  const splitBtn = event.target?.closest?.('[data-ref-split-code]');
+  if (splitBtn && typeof onOpenSide === 'function') {
+   event.preventDefault();
+   const cId = splitBtn.dataset.refSplitCode;
+   const aId = splitBtn.dataset.refSplitArticle;
+   hide();
+   onOpenSide(cId, aId);
+   return;
+  }
   if (event.target?.closest?.('.note-ref-link,.ref-preview-open')) hide();
  };
 

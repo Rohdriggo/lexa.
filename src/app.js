@@ -10,7 +10,7 @@ import {recordedUpdates} from './history-store.js';
 import {loadCollection,loadHistory,loadSearchIndexes,activateCollection} from './loading.js';
 import { setupPwa } from './pwa.js';
 import {collections,articleById} from './data.js';
-import {parseNotes,parseMarks} from './user-notes.js';
+import {parseNotes,parseMarks,parseEntryTags} from './user-notes.js';
 
 const app = document.querySelector('#app');
 let saved = [];
@@ -19,6 +19,8 @@ let notes = {};
 try { notes = parseNotes(JSON.parse(localStorage.getItem('lexa-notes') || '{}')); } catch {}
 let marks = {};
 try { marks = parseMarks(JSON.parse(localStorage.getItem('lexa-marks') || '{}')); } catch {}
+let entryTags = {};
+try { entryTags = parseEntryTags(JSON.parse(localStorage.getItem('lexa-tags') || '{}')); } catch {}
 // Preferences and reading position belong only to this browser.
 const storageRead=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
 const storageWrite=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
@@ -51,13 +53,14 @@ function readerServices(){
   state:{get saved(){return saved;},set saved(value){saved=value;},
    get notes(){return notes;},set notes(value){notes=value;},
    get marks(){return marks;},set marks(value){marks=value;},
+   get entryTags(){return entryTags;},set entryTags(value){entryTags=value;},
    get cleanupReader(){return cleanupReader;},set cleanupReader(value){cleanupReader=value;}}
  };
 }
 
 const setCleanup=cleanup=>{cleanupReader=cleanup;};
 const home=createHomePage({app,lastReading,setCleanup});
-const favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},getNotes:()=>notes,setNotes:value=>{notes=value;},getMarks:()=>marks,setMarks:value=>{marks=value;},loadIndexes:loadSearchIndexes,storageWrite,toast,setCleanup});
+const favoritesPage=createFavoritesPage({app,getSaved:()=>saved,setSaved:value=>{saved=value;},getNotes:()=>notes,setNotes:value=>{notes=value;},getMarks:()=>marks,setMarks:value=>{marks=value;},getEntryTags:()=>entryTags,setEntryTags:value=>{entryTags=value;},loadIndexes:loadSearchIndexes,storageWrite,toast,setCleanup});
 let routeGeneration=0;
 async function route(){
  const generation=++routeGeneration;
