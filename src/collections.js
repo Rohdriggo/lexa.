@@ -10,3 +10,4 @@ export const collections=[...codes,...(officialSumulas.length?officialSumulas:su
 
 // Browser builds replace this Node-only adapter with the versioned catalog.
 export const initialCatalog=null;
+export const historyCodeIds=null;

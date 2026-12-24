@@ -23,33 +23,79 @@ function renderArticleCard(code, article, isTarget) {
 }
 
 export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
- const pane = document.createElement('section');
- pane.id = 'split-reader-pane';
- pane.className = 'split-reader-pane';
- pane.setAttribute('aria-label', 'Leitura comparada');
- pane.hidden = true;
- pane.innerHTML = `<div class="split-header"><div class="split-heading"><span class="split-eyebrow">Leitura comparada</span><strong id="split-law-title">Escolha uma legislação</strong></div><div class="split-header-actions"><a id="split-open-full" class="split-open-full" href="#" hidden>Tela cheia ↗</a><button type="button" id="split-close" aria-label="Fechar leitura comparada">Fechar ×</button></div></div><form id="split-jump-form" class="split-jump-bar"><label class="sr-only" for="split-jump-input">Ir para lei ou artigo na leitura comparada</label><input id="split-jump-input" type="search" placeholder="Ir para: CC 15, CF 5, CPC 319, SV 13…" autocomplete="off"><button type="submit">Ir</button></form><div class="split-law-picker"><label class="sr-only" for="split-law-select">Selecionar legislação</label><select id="split-law-select"><option value="">Selecionar legislação…</option>${collections.map(c => `<option value="${escape(c.id)}">${escape(c.short)} — ${escape(c.name)}</option>`).join('')}</select></div><div id="split-content" class="split-content" tabindex="0"></div><div id="split-pager" class="split-pager" hidden><button type="button" id="split-prev">← Anteriores</button><span id="split-range-label"></span><button type="button" id="split-next">Próximos →</button></div>`;
- document.body.append(pane);
-
- const titleEl = pane.querySelector('#split-law-title');
- const openFullEl = pane.querySelector('#split-open-full');
- const closeBtn = pane.querySelector('#split-close');
- const jumpForm = pane.querySelector('#split-jump-form');
- const jumpInput = pane.querySelector('#split-jump-input');
- const lawSelect = pane.querySelector('#split-law-select');
- const contentEl = pane.querySelector('#split-content');
- const pagerEl = pane.querySelector('#split-pager');
- const prevBtn = pane.querySelector('#split-prev');
- const nextBtn = pane.querySelector('#split-next');
- const rangeLabel = pane.querySelector('#split-range-label');
-
+ let pane = null;
+ let titleEl, openFullEl, closeBtn, jumpForm, jumpInput, lawSelect, contentEl, pagerEl, prevBtn, nextBtn, rangeLabel;
  let activeCode = null;
  let targetArticleId = null;
  let windowStart = 0;
  let reqSeq = 0;
  let onStateChange = () => {};
 
+ function ensurePane() {
+  if (pane) return;
+  pane = document.createElement('section');
+  pane.id = 'split-reader-pane';
+  pane.className = 'split-reader-pane';
+  pane.setAttribute('aria-label', 'Leitura comparada');
+  pane.hidden = true;
+  pane.innerHTML = `<div class="split-header"><div class="split-heading"><span class="split-eyebrow">Leitura comparada</span><strong id="split-law-title">Escolha uma legislação</strong></div><div class="split-header-actions"><a id="split-open-full" class="split-open-full" href="#" hidden>Tela cheia ↗</a><button type="button" id="split-close" aria-label="Fechar leitura comparada">Fechar ×</button></div></div><form id="split-jump-form" class="split-jump-bar"><label class="sr-only" for="split-jump-input">Ir para lei ou artigo na leitura comparada</label><input id="split-jump-input" type="search" placeholder="Ir para: CC 15, CF 5, CPC 319, SV 13…" autocomplete="off"><button type="submit">Ir</button></form><div class="split-law-picker"><label class="sr-only" for="split-law-select">Selecionar legislação</label><select id="split-law-select"><option value="">Selecionar legislação…</option>${collections.map(c => `<option value="${escape(c.id)}">${escape(c.short)} — ${escape(c.name)}</option>`).join('')}</select></div><div id="split-content" class="split-content" tabindex="0"></div><div id="split-pager" class="split-pager" hidden><button type="button" id="split-prev">← Anteriores</button><span id="split-range-label"></span><button type="button" id="split-next">Próximos →</button></div>`;
+  document.body.append(pane);
+
+  titleEl = pane.querySelector('#split-law-title');
+  openFullEl = pane.querySelector('#split-open-full');
+  closeBtn = pane.querySelector('#split-close');
+  jumpForm = pane.querySelector('#split-jump-form');
+  jumpInput = pane.querySelector('#split-jump-input');
+  lawSelect = pane.querySelector('#split-law-select');
+  contentEl = pane.querySelector('#split-content');
+  pagerEl = pane.querySelector('#split-pager');
+  prevBtn = pane.querySelector('#split-prev');
+  nextBtn = pane.querySelector('#split-next');
+  rangeLabel = pane.querySelector('#split-range-label');
+
+  closeBtn.onclick = () => close();
+  openFullEl.onclick = () => close();
+  prevBtn.onclick = () => {
+   windowStart = Math.max(0, windowStart - WINDOW_SIZE);
+   renderList(false);
+  };
+  nextBtn.onclick = () => {
+   const pool = poolFor(activeCode);
+   windowStart = Math.min(Math.max(0, pool.length - WINDOW_SIZE), windowStart + WINDOW_SIZE);
+   renderList(false);
+  };
+  lawSelect.onchange = () => {
+   if (lawSelect.value) openRef(lawSelect.value, null);
+  };
+  jumpForm.onsubmit = event => {
+   event.preventDefault();
+   const raw = jumpInput.value.trim();
+   if (!raw) return;
+   const ref = parseReference(raw);
+   if (ref) {
+    const targetCodeId = ref.codeId || activeCode?.id || currentCode?.id;
+    const targetId = (ref.scope === 'adct' ? 'adct-' : '') + ref.number;
+    if (targetCodeId) {
+     openRef(targetCodeId, targetId);
+     return;
+    }
+   }
+   const q = normalize(raw);
+   const byLaw = collections.find(c => normalize(c.short) === q || normalize(c.name).includes(q));
+   if (byLaw) {
+    openRef(byLaw.id, null);
+    return;
+   }
+   toast?.('Referência não reconhecida. Ex.: CC 15, CF 5, SV 13.');
+  };
+  contentEl.addEventListener('click', event => {
+   if (event.target?.closest?.('[data-split-open-main]')) close();
+  });
+ }
+
  function setOpen(open) {
+  if (open) ensurePane();
+  if (!pane) return;
   pane.hidden = !open;
   document.body.classList.toggle('split-reading-active', open);
   onStateChange(open);
@@ -60,6 +106,7 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
  }
 
  function renderList(scrollToTarget = false) {
+  ensurePane();
   if (!activeCode) {
    titleEl.textContent = 'Escolha uma legislação';
    openFullEl.hidden = true;
@@ -83,9 +130,6 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
   windowStart = Math.max(0, Math.min(windowStart, Math.max(0, pool.length - 1)));
   const slice = pool.slice(windowStart, windowStart + WINDOW_SIZE);
   contentEl.innerHTML = slice.map(article => renderArticleCard(activeCode, article, article.id === targetArticleId)).join('');
-  contentEl.querySelectorAll('[data-split-open-main]').forEach(link => {
-   link.addEventListener('click', () => close());
-  });
 
   const endIdx = Math.min(windowStart + slice.length, pool.length);
   pagerEl.hidden = pool.length <= WINDOW_SIZE;
@@ -105,6 +149,7 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
  }
 
  async function openRef(codeId, articleId = null) {
+  ensurePane();
   const code = collections.find(c => c.id === codeId);
   if (!code) {
    setOpen(true);
@@ -145,7 +190,7 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
  }
 
  function toggleEmpty() {
-  if (!pane.hidden) {
+  if (pane && !pane.hidden) {
    close();
    return;
   }
@@ -156,47 +201,8 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
   }
  }
 
- closeBtn.onclick = () => close();
- openFullEl.onclick = () => close();
-
- prevBtn.onclick = () => {
-  windowStart = Math.max(0, windowStart - WINDOW_SIZE);
-  renderList(false);
- };
- nextBtn.onclick = () => {
-  const pool = poolFor(activeCode);
-  windowStart = Math.min(Math.max(0, pool.length - WINDOW_SIZE), windowStart + WINDOW_SIZE);
-  renderList(false);
- };
-
- lawSelect.onchange = () => {
-  if (lawSelect.value) openRef(lawSelect.value, null);
- };
-
- jumpForm.onsubmit = event => {
-  event.preventDefault();
-  const raw = jumpInput.value.trim();
-  if (!raw) return;
-  const ref = parseReference(raw);
-  if (ref) {
-   const targetCodeId = ref.codeId || activeCode?.id || currentCode?.id;
-   const targetId = (ref.scope === 'adct' ? 'adct-' : '') + ref.number;
-   if (targetCodeId) {
-    openRef(targetCodeId, targetId);
-    return;
-   }
-  }
-  const q = normalize(raw);
-  const byLaw = collections.find(c => normalize(c.short) === q || normalize(c.name).includes(q));
-  if (byLaw) {
-   openRef(byLaw.id, null);
-   return;
-  }
-  toast?.('Referência não reconhecida. Ex.: CC 15, CF 5, SV 13.');
- };
-
  const onKeyDown = event => {
-  if (event.key === 'Escape' && !pane.hidden && pane.contains(document.activeElement)) {
+  if (event.key === 'Escape' && pane && !pane.hidden && pane.contains(document.activeElement)) {
    close();
   }
  };
@@ -206,12 +212,12 @@ export function setupSplitReader({ root, currentCode, loadIndexes, toast }) {
   openRef,
   toggleEmpty,
   close,
-  get isOpen() { return !pane.hidden; },
+  get isOpen() { return Boolean(pane && !pane.hidden); },
   onChange(fn) { onStateChange = fn; },
   cleanup() {
    document.removeEventListener('keydown', onKeyDown);
    document.body.classList.remove('split-reading-active');
-   pane.remove();
+   pane?.remove();
   },
  };
 }

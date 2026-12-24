@@ -7,6 +7,7 @@ const CACHE=PREFIX+VERSION;
 const asset=path=>new URL(path,self.registration.scope).href;
 const SHELL=asset('index.html'),MARKER=asset('__lexa_offline_state__');
 const specs=new Map(INTEGRITY.map(spec=>[asset(spec.file),spec]));
+const specsByPath=new Map(INTEGRITY.map(spec=>[new URL(asset(spec.file)).pathname,spec]));
 const pending=new Map();let preparing=null;
 async function verified(response,spec){
  if(!response?.ok||response.type==='opaque')throw new Error('Arquivo indisponível');
@@ -22,14 +23,16 @@ async function ensureFile(spec,previous=[]){
  const url=asset(spec.file);
  if(!pending.has(url))pending.set(url,(async()=>{
   const cache=await caches.open(CACHE);
-  for(const key of [CACHE,...previous]){
+  const current=await cache.match(url);
+  if(current?.ok&&current.type!=='opaque')return current;
+  for(const key of previous){
    const stored=await (await caches.open(key)).match(url);
-   if(!stored)continue;
+   if(!stored||!stored.ok||stored.type==='opaque')continue;
    try{
-    const response=await verified(stored,spec);
-    if(key!==CACHE)await cache.put(url,response.clone());
+    const response=immutable(spec.file)?stored:await verified(stored,spec);
+    await cache.put(url,response.clone());
     return response;
-   }catch{if(key===CACHE)await cache.delete(url);}
+   }catch{}
   }
   let response=await fetch(new Request(url,{cache:immutable(spec.file)?'default':'reload'}));
   try{response=await verified(response,spec);}catch(error){
@@ -124,14 +127,14 @@ self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url),base=new URL(self.registration.scope);
  if(url.origin!==base.origin)return;
  const navigation=event.request.mode==='navigate'&&(url.pathname===base.pathname||url.pathname===base.pathname+'index.html');
- const key=navigation?SHELL:[...specs.keys()].find(file=>new URL(file).pathname===url.pathname);
- const legacy=!key&&(url.pathname.startsWith(base.pathname+'data/')||url.pathname.startsWith(base.pathname+'app/'));
- if(!key&&!legacy)return;
+ const spec=navigation?specs.get(SHELL):specsByPath.get(url.pathname);
+ const legacy=!spec&&(url.pathname.startsWith(base.pathname+'data/')||url.pathname.startsWith(base.pathname+'app/'));
+ if(!spec&&!legacy)return;
  const task=(async()=>{
-  if(!key)return await oldImmutable(url.href)||fetch(event.request);
-  const response=await ensureFile(specs.get(key),await previousCaches());
+  if(!spec)return await oldImmutable(url.href)||fetch(event.request);
+  const response=await ensureFile(spec,await previousCaches());
   return response;
  })();
  event.respondWith(task);
- if(key&&specs.get(key).file.startsWith('data/'))event.waitUntil(task.then(()=>announce({type:'OFFLINE_CHANGED'})).catch(()=>{}));
+ if(spec&&spec.file.startsWith('data/'))event.waitUntil(task.then(()=>announce({type:'OFFLINE_CHANGED'})).catch(()=>{}));
 });

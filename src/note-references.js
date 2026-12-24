@@ -5,48 +5,63 @@ function escapeRegex(value) {
  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-const ALIAS_LIST = [...new Set([
- ...collections.map(code => code.short),
- 'CF/88',
- 'CF88',
- 'ADCT',
- 'Constituição',
- 'Constituicao',
- 'SV',
-])].filter(Boolean).sort((a, b) => b.length - a.length);
-
-const ALIAS_ALT = ALIAS_LIST.map(escapeRegex).join('|');
 const ART_NUM = '\\d+(?:\\.\\d{3})*(?:[º°])?(?:\\s*-\\s*[A-Za-z]+)?';
 const ART_WORD = '(?:arts?\\.?|artigos?)\\s*(?:n[º°o.]?\\s*)?';
 
-// Matches:
-// 1) Sigla + Art. N  (e.g. "CC Art. 15", "CF/88, art. 5º", "ADCT art. 1")
-// 2) Art. N [da/do/de] Sigla (e.g. "Art. 15 do CC", "Art. 5º CF", "artigo 186 do CC")
-// 3) SV N / Súmula Vinculante N (e.g. "SV 13", "Súmula Vinculante nº 11")
-// 4) Súmula N STJ/STF/TST & OJ N SDI-1/SDI-2/SDC (e.g. "Súmula 385 STJ", "Súmula 331 do TST", "OJ 394 SDI-1")
-const REF_PATTERN = new RegExp(
- `(?<![\\p{L}\\p{N}])(?:`
- + `(?:(${ALIAS_ALT})\\s*,?\\s*${ART_WORD}(${ART_NUM}))`
- + `|(?:${ART_WORD}(${ART_NUM})\\s*(?:(?:da|do|de)\\s+)?(${ALIAS_ALT}))`
- + `|(?:(?:s[uú]mula\\s+vinculante|sv)\\s*(?:n[º°o.]?\\s*)?(\\d+))`
- + `|(?:s[uú]mula\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:do|da)\\s+)?(?:stj|stf|tst))`
- + `|(?:oj\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:da|do)\\s+)?(?:s?b?di-?1t?|s?b?di-?2|sdc))`
- + `|(?:oj-(?:sdi1t?|sdi2|sdc)\\s*(\\d+))`
- + `)(?![\\p{L}\\p{N}])`,
- 'giu'
-);
+let compiledRefPattern = null;
+let collectionsById = null;
+
+function getCollectionsById() {
+ if (!collectionsById) collectionsById = new Map(collections.map(c => [c.id, c]));
+ return collectionsById;
+}
+
+// Lazy-compiled on first note render so laws/sessions without notes pay zero startup regex cost.
+function getRefPattern() {
+ if (!compiledRefPattern) {
+  const aliasList = [...new Set([
+   ...collections.map(code => code.short),
+   'CF/88',
+   'CF88',
+   'ADCT',
+   'Constituição',
+   'Constituicao',
+   'SV',
+  ])].filter(Boolean).sort((a, b) => b.length - a.length);
+  const aliasAlt = aliasList.map(escapeRegex).join('|');
+  // Matches:
+  // 1) Sigla + Art. N  (e.g. "CC Art. 15", "CF/88, art. 5º", "ADCT art. 1")
+  // 2) Art. N [da/do/de] Sigla (e.g. "Art. 15 do CC", "Art. 5º CF", "artigo 186 do CC")
+  // 3) SV N / Súmula Vinculante N (e.g. "SV 13", "Súmula Vinculante nº 11")
+  // 4) Súmula N STJ/STF/TST & OJ N SDI-1/SDI-2/SDC (e.g. "Súmula 385 STJ", "Súmula 331 do TST", "OJ 394 SDI-1")
+  compiledRefPattern = new RegExp(
+   `(?<![\\p{L}\\p{N}])(?:`
+   + `(?:(${aliasAlt})\\s*,?\\s*${ART_WORD}(${ART_NUM}))`
+   + `|(?:${ART_WORD}(${ART_NUM})\\s*(?:(?:da|do|de)\\s+)?(${aliasAlt}))`
+   + `|(?:(?:s[uú]mula\\s+vinculante|sv)\\s*(?:n[º°o.]?\\s*)?(\\d+))`
+   + `|(?:s[uú]mula\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:do|da)\\s+)?(?:stj|stf|tst))`
+   + `|(?:oj\\s*(?:n[º°o.]?\\s*)?(\\d+)\\s*(?:(?:da|do)\\s+)?(?:s?b?di-?1t?|s?b?di-?2|sdc))`
+   + `|(?:oj-(?:sdi1t?|sdi2|sdc)\\s*(\\d+))`
+   + `)(?![\\p{L}\\p{N}])`,
+   'giu'
+  );
+ }
+ return compiledRefPattern;
+}
 
 export function findNoteReferences(text) {
  if (typeof text !== 'string' || !text.trim()) return [];
  const results = [];
- REF_PATTERN.lastIndex = 0;
+ const pattern = getRefPattern();
+ const byId = getCollectionsById();
+ pattern.lastIndex = 0;
  let match;
- while ((match = REF_PATTERN.exec(text)) !== null) {
+ while ((match = pattern.exec(text)) !== null) {
   const raw = match[0];
   const candidate = raw.replace(/,/g, ' ');
   const ref = parseReference(candidate);
   if (!ref || !ref.codeId || !ref.number) continue;
-  const code = collections.find(c => c.id === ref.codeId);
+  const code = byId.get(ref.codeId);
   if (!code) continue;
   if (ref.kind === 'article' && code.kind === 'sumulas') continue;
   const articleId = (ref.scope === 'adct' ? 'adct-' : '') + ref.number;
