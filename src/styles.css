@@ -1101,3 +1101,5 @@ body.split-reading-active .reading{padding-right:min(46vw,560px)}
  .article-note-balloon .balloon-title{max-width:130px}
  .selection-toolbar button{padding:8px 8px;min-height:40px;font-size:11px}
 }
+/* Reserve viewport height before initial JS render so footer never shifts (CLS = 0). */
+#app:not([hidden]){min-height:100vh;min-height:100dvh}
